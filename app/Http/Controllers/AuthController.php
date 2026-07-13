@@ -21,7 +21,7 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
-            return redirect()->intended('/dashboard')->with('success', 'Selamat datang ' . Auth::user()->nama . '. Kamu login sebagai ' . Auth::user()->role . '.');
+            return redirect()->intended('/dashboard')->with('success', 'Selamat datang ' . Auth::user()->name . '. Kamu login sebagai ' . Auth::user()->role . '.');
         }
 
         return back()->with('error', 'Email atau password salah.');
